@@ -72,7 +72,7 @@ El error estimado (+0,5000 mm) y el real (-0,5100 mm) tienen signos opuestos y s
 
 Verificación: el script src/p1_newton.py permite contrastar ambas formas de Newton, comprobar los nodos originales y reproducir las tablas y el gráfico de results/p1/interpolacion_newton.png.
 
-![interpolacion_newton.png](results\p1\interpolacion_newton.png)
+![interpolacion_newton.png](results/p1/interpolacion_newton.png)
 
 
 ## Pregunta 2 — ¿Cuándo y cuánto fue el peak de la crecida? (Vandermonde y Lagrange)
@@ -299,9 +299,11 @@ El paso $h=1$ utiliza datos más cercanos al instante evaluado y representa mejo
 ### 3.3 Mayor intensidad de inciso 1 en m³ de agua / hora
 
 Tomando encuentra que 1 mm de agua sobre 1 km² equivale a 1000 m³:
+
 $$volumen = intensidad \cdot area_{km^2} \cdot 1000$$
 
 Con la intensidad máxima obtenida en inciso 1 de $4.5\ mm/h$ y el área de Talca de $232.00\ km^2$:
+
 $$volumen = 4.5\ mm/h \cdot 232.00\ km^2 \cdot 1000$$
 
 Obtenemos que el volumen de agua que cayó por hora sobre toda la comuna de Talca es $1044000\ m^3/h$
@@ -309,6 +311,7 @@ Obtenemos que el volumen de agua que cayó por hora sobre toda la comuna de Talc
 
 ### 3.4 Tabla Q′(t) con fórmula central (h = 1 día)
 Siguiendo el mismo procedimiento que en la pregunta anterior, usamos la fórmula de 3 puntos central para obtener $Q'(t)$:
+
 $$Q'(t)\approx\frac{Q(t+h)-Q(t-h)}{2h}$$
 
 Se utiliza $h=1$ día y se evalúa en los tiempos $t=\{1,2,3,4,5,6,7\}$.
