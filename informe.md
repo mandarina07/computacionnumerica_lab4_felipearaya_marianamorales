@@ -275,6 +275,8 @@ Repitiendo el procedimiento con el resto de tiempos obtenemos:
 | --- | --- | --- | --- | --- | --- |
 | Derivada P'(t) [mm/h] | 3,700000 | 2,716667 | 2,483333 | 1,933333 |  4,500000 |
 
+![intensidad_lluvia.png](results/p3/intensidad_lluvia.png)
+
 **MAYOR INTENSIDAD**\
 Instante: t = 78 horas\
 Fecha: 25-06-2023 06:00\
@@ -283,8 +285,8 @@ Intensidad maxima: 4.500000 mm/h
 ### 3.2 P′(78) con h = 1 y dato adicional
 De la misma forma, se deriva $P′(78)$, con $h = 1$ y $h = 3$
 
-$$P'(78)_{h=1}\approx\frac{P(78+1)-P(78-1)}{2(1)}=\frac{P(79)-P(77)}{2}=\frac{148,7-141,5}{2}\\
-P'(78)_{h=3}\approx\frac{P(78+3)-P(78-3)}{2(3)}=\frac{P(81)-P(75)}{6}=\frac{149,7-122,7}{6}$$
+$$P'(78)_{h=1}\approx\frac{P(78+1)-P(78-1)}{2(1)}=\frac{P(79)-P(77)}{2}=\frac{148,7-141,5}{2}$$
+$$P'(78)_{h=3}\approx\frac{P(78+3)-P(78-3)}{2(3)}=\frac{P(81)-P(75)}{6}=\frac{149,7-122,7}{6}$$
 
 Finalmente obtenemos:\
 Derivada con $h = 3: 4.5\ mm/h$\
@@ -328,18 +330,18 @@ Repitiendo el procedimiento con el resto de tiempos obtenemos:
 Dentro del intervalo analizado, se observa una mayor subida el **23-06-2023  con 2204,39 (m³/s)/dia**. Mientras que la mayor bajada ocurre el **26-06-2023 con -1398.245 (m³/s)/dia**
 
 **CAMBIOS DE SIGNO DE Q'(t)**\
-Q'(t) cambia de signo entre 24-06-2023 y 25-06-2023, lo cual indica que el caudal pasa de aumentar a disminuir. Esto coincide con el peak estimado mediante interpolacion en P2, donde se estimó el caudal máximo el 24-06-2023 a las 09:11 con un caudal de $5650,9958\ m^3/s$.
+Q'(t) cambia de signo entre 24-06-2023 y 25-06-2023, lo cual indica que el caudal pasa de aumentar a disminuir. Esto coincide con el peak estimado mediante interpolación en P2, donde se estimó el caudal máximo el 24-06-2023 a las 09:11 con un caudal de $5650,9958\ m^3/s$.
 
 
 ## Pregunta 4 — ¿Cuántos metros cúbicos evacuó el Maule? (Integración de NewtonCotes por tramos)
 Se utilizan los 13 nodos entre $t=0$ y $t=12$ días. El paso es $h=86400$ s y los resultados se dividen por $10^6$ para expresarlos en millones de metros cúbicos (Mm³).
 
 ### 4.1 Aproximación de V con regla del Trapecio
-$V_i=\frac{h}{2}(Q_i+Q_{i+1})$
+$$V_i=\frac{h}{2}(Q_i+Q_{i+1})$$
 
 Primer tramo:
 
-$V_0=\frac{86400}{2\cdot10^6}(1072.99+3442.50)=195.0692\ \mathrm{Mm^3}$
+$$V_0=\frac{86400}{2\cdot10^6}(1072.99+3442.50)=195.0692\ \mathrm{Mm^3}$$
 
 | Intervalo (días) | Volumen (Mm³) |
 | -- | -- |
@@ -357,15 +359,17 @@ $V_0=\frac{86400}{2\cdot10^6}(1072.99+3442.50)=195.0692\ \mathrm{Mm^3}$
 | [11,12] | 130,5495 |
 | Total | 2652,2549 |
 
+![caudal_maule.png](results/p4/caudal_maule.png)
+
 La suma de los 12 trapecios estima un volumen de 2652,2549 Mm³. El mayor aporte parcial corresponde al intervalo [2,3].
 
 
 ### 4.2 Aproximacion de V con regla de Simpson
-$V_i=\frac{h}{3}(Q_i+4Q_{i+1}+Q_{i+2})$
+$$V_i=\frac{h}{3}(Q_i+4Q_{i+1}+Q_{i+2})$$
 
 Primer bloque:
 
-$V_0=\frac{86400}{3\cdot10^6}[1072.99+4(3442.50)+5481.77]=585.3531\ \mathrm{Mm^3}$
+$$V_0=\frac{86400}{3\cdot10^6}[1072.99+4(3442.50)+5481.77]=585.3531\ \mathrm{Mm^3}$$
 
 | Intervalo (días) | Volumen (Mm³) |
 | -- | -- |
@@ -381,11 +385,11 @@ La suma de los seis bloques estima un volumen de 2666,1292 Mm³, superior al obt
 
 
 ### 4.3 Aproximacion de V con regla de Simpson 3/8
-$V_i=\frac{3h}{8}(Q_i+3Q_{i+1}+3Q_{i+2}+Q_{i+3})$
+$$V_i=\frac{3h}{8}(Q_i+3Q_{i+1}+3Q_{i+2}+Q_{i+3})$$
 
 Primer bloque:
 
-$V_0=\frac{3(86400)}{8\cdot10^6}[1072.99+3(3442.50)+3(5481.77)+5210.95]=1071.0387\ \mathrm{Mm^3}$
+$$V_0=\frac{3(86400)}{8\cdot10^6}[1072.99+3(3442.50)+3(5481.77)+5210.95]=1071.0387\ \mathrm{Mm^3}$$
 
 | Intervalo (días) | Volumen (Mm³) |
 | -- | -- |
@@ -399,11 +403,10 @@ Los cuatro bloques entregan un volumen de 2666,2148 Mm³, que difiere del result
 
 
 ### 4.4 Aproximacion de V con Newton-Cotes cerrada n = 4
-$V_i=\frac{2h}{45}(7Q_i+32Q_{i+1}+12Q_{i+2}+32Q_{i+3}+7Q_{i+4})$
+$$V_i=\frac{2h}{45}(7Q_i+32Q_{i+1}+12Q_{i+2}+32Q_{i+3}+7Q_{i+4})$$
 
 Primer bloque:
-
-$V_0=\frac{2(86400)}{45\cdot10^6}[7(1072.99)+32(3442.50)+12(5481.77)+32(5210.95)+7(3530.83)]=1439.6866\ \mathrm{Mm^3}$
+$$V_0=\frac{2(86400)}{45\cdot10^6}[7(1072.99)+32(3442.50)+12(5481.77)+32(5210.95)+7(3530.83)]=1439.6866\ \mathrm{Mm^3}$$
 
 | Intervalo (días) | Volumen (Mm³) |
 | -- | -- |
@@ -414,13 +417,14 @@ $V_0=\frac{2(86400)}{45\cdot10^6}[7(1072.99)+32(3442.50)+12(5481.77)+32(5210.95)
 
 Los tres bloques entregan una estimación intermedia entre Trapecio y los métodos de Simpson. Los totales se calculan sin redondear los volúmenes parciales.
 
+![comparacion_metodos.png](results/p4/comparacion_metodos.png)
 
 ### 4.5 Exceso de volumen y comparación con Colbún
 El caudal base es 268,15 m³/s y la capacidad del embalse Colbún es 1544 Mm³.
 
-$V_{base}=\frac{268.15(12)(86400)}{10^6}=278.0179\ \mathrm{Mm^3}\\
-V_{exceso}=2666.129184-278.017920=2388.1113\ \mathrm{Mm^3}\\
-\text{Porcentaje}=\frac{2388.111264}{1544}\cdot100=154.6704\%.$
+$V_{base}=\frac{268.15(12)(86400)}{10^6}=278.0179\ \mathrm{Mm^3}$\
+$V_{exceso}=2666.129184-278.017920=2388.1113\ \mathrm{Mm^3}$\
+$\text{Porcentaje}=\frac{2388.111264}{1544}\cdot100=154.6704\%.$
 
 El exceso estimado equivale al 154,6704 % de la capacidad del embalse Colbún, es decir, la supera en un 54,6704 %. Se trata de una comparación de volúmenes, no del agua efectivamente ingresada al embalse.
 
