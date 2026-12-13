@@ -146,24 +146,31 @@ L_i(t)=\prod_{\substack{j=0\\j\neq i}}^{3}
 ```
 
 Así, se obtuvieron los polinomios:
+
 $$
 \begin{aligned}
-L_0(t)&=-0,1667t^3+t^2-1,8333t+1\\
+L_0(t)&=-\frac{1}{6}t^3+t^2-\frac{11}{6}t+1\\
 L_1(t)&=0,5t^3-2,5t^2+3t\\
 L_2(t)&=-0,5t^3+2t^2-1,5t\\
-L_3(t)&=0,1667t^3-0,5t^2+0,3333t\\
+L_3(t)&=\frac{1}{6}t^3-0,5t^2+\frac{1}{3}t
 \end{aligned}
 $$
 
-Y se obtiene el polinomio Lagrange:
+Y se obtiene el polinomio de Lagrange:
+
 $$
 \begin{aligned}
-P_3(t)&= 1072,99(-0,1667t^3+t^2-1,8333t+1) \\
-&+3442,50(0,5t^3-2,5t^2+3t) \\
-&+5481,77(-0,5t^3+2t^2-1,5t) \\
-&+5210,95(0,1667t^3-0,5t^2+0,3333t) \\
-P_3(t)&=\boxed{-329,975t^3+824,805 t^2+1874,68t+1072,99}
+P_3(t)&=1072,99\left(-\frac{1}{6}t^3+t^2-\frac{11}{6}t+1\right)\\
+&+3442,50(0,5t^3-2,5t^2+3t)\\
+&+5481,77(-0,5t^3+2t^2-1,5t)\\
+&+5210,95\left(\frac{1}{6}t^3-0,5t^2+\frac{1}{3}t\right)
 \end{aligned}
+$$
+
+Simplificando:
+
+$$
+\boxed{P_3(t)=-329,9750t^3+824,8050t^2+1874,6800t+1072,9900}
 $$
 
 Tanto Vandermonde como Lagrange resultan en el mismo polinomio. Evaluando en $t = 2,5$ se obtiene
