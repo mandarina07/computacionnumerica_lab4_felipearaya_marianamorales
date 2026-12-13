@@ -28,29 +28,58 @@ pip install -r requirements.txt
 
 ### Comandos de ejecución
 
-**poner algo aqui (comando para correr cada script)**
+```bash
+python src/p1_interpolacion.py
+python src/p2_vandermonde_lagrange.py
+python src/p3_derivacion.py
+python src/p4_integracion.py
+```
 
 
 ## Estructura de carpetas del repositorio
 La estructura de las carpetas se encuentra de la siguiente forma:
-
-computacionnumerica_lab4_felipearaya_marianamorales/\
-├── data/\
-│ ├── lluvia_talca.csv\
-│ └── caudal_maule.csv\
-├── results/\
-├── src/\
-│ ├── p1_newton.py\
-│ ├── p2_vandermonde_lagrange.py\
-│ ├── p3_derivacion.py\
-│ ├── p4_integracion.py\
-│ └── p5_volumenes.py\
-├── README.md\
-├── informe.md\
-├── requirements.txt\
-├── .gitignore\
-└── (tablas y gráficos generados)\
-
+```
+computacionnumerica_lab4_felipearaya_marianamorales/
+├── data/
+│    ├── lluvia_talca.csv
+│    ├── lluvia_talca_adicional.csv
+│    └── caudal_maule.csv
+├── results/
+│    ├── p1/
+│    │    ├── diferencias_orden4.csv
+│    │    ├── diferencias_orden5.csv
+│    │    ├── interpolacion_newton.png
+│    │    └── resultados.csv
+│    ├── p2/
+│    │    ├── comparacion_peaks.png
+│    │    └── resultados.csv
+│    ├── p3/
+│    │    ├── derivadas_caudal.csv
+│    │    ├── derivadas_lluvia.csv
+│    │    ├── intensidad_lluvia.png
+│    │    ├── resultados.csv
+│    │    └── variacion_caudal.png
+│    ├── p4/
+│    │    ├── caudal_maule.png
+│    │    ├── comparacion_metodos.png
+│    │    ├── newton_cotes.csv
+│    │    ├── resultados.csv
+│    │    ├── simpson_13.csv
+│    │    ├── simpson_38.csv
+│    │    └── trapecio.csv
+│    └── p5/
+│         └── resultados.csv
+├── src/
+│    ├── p1_newton.py
+│    ├── p2_vandermonde_lagrange.py
+│    ├── p3_derivacion.py
+│    ├── p4_integracion.py
+│    └── p5_volumenes.py
+├── README.md
+├── informe.md
+├── requirements.txt
+└── .gitignore
+```
 
 ## Informe
 

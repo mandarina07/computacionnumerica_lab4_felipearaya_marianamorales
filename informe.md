@@ -32,9 +32,9 @@ $|48-39|=9$ h y $|48-54|=6$ h. Se utiliza Newton regresivo porque el punto está
 
 $N_4(t)={}96.8+\frac{31}{15}(t-54)+\frac{1}{270}(t-54)(t-51)-\frac{47}{3240}(t-54)(t-51)(t-45)-\frac{29}{12150}(t-54)(t-51)(t-45)(t-42).$
 
-$N_4(48)=96.8-12.4+\frac{18}{270}-\frac{47(54)}{3240}-\frac{29(324)}{12150}=82.9100 \mathrm{mm}$
+$N_4(48)=96.8-12.4+\frac{18}{270}-\frac{47(54)}{3240}-\frac{29(324)}{12150}=\boxed{82,9100\ mm}$
 
-Resultado: 82,9100 mm. Newton progresivo entrega el mismo valor, ya que el polinomio interpolante de grado máximo 4 es único para los cinco nodos distintos.
+Resultado: 82,91 mm. Newton progresivo entrega el mismo valor, ya que el polinomio interpolante de grado máximo 4 es único para los cinco nodos distintos.
 
 
 ### 1.3 Error estimado
@@ -63,10 +63,14 @@ Error estimado: +0,5000 mm. Se verifica con $N_5(48)-N_4(48)=83.4100-82.9100=0.5
 
 El dato de respaldo es 82,4000 mm. Se define el error con signo como valor real menos estimado.
 
-$E_{real}=82.4-82.91=-0.5100\ \mathrm{mm}$\
-$E_a=|82.4-82.91|=0.5100\ \mathrm{mm}$\
-$E_r=0.51/82.4\approx0.0062\quad\text{(adimensional)}$\
-$E_r(\%)=(0.51/82.4)\cdot100\approx0.6189\%.$
+```math
+\begin{aligned}
+E_{real}&=82.4-82.91=-0.5100\ \mathrm{mm}\\
+E_a&=|82.4-82.91|=0.5100\ \mathrm{mm}\\
+E_r&=0.51/82.4\approx0.0062\quad\text{(adimensional)}\\
+E_r(\%)&=(0.51/82.4)\cdot100\approx0.6189\%
+\end{aligned}
+```
 
 El error estimado (+0,5000 mm) y el real (-0,5100 mm) tienen signos opuestos y sus magnitudes difieren en 0,0100 mm. Newton sobreestima la lluvia. La fórmula del resto requiere suficiente suavidad (quinta derivada continua como condición suficiente), que no puede garantizarse con datos discretos de precipitación y cambios bruscos de intensidad.
 
@@ -158,7 +162,7 @@ P_3(t)&= 1072,99(-0,1667t^3+t^2-1,8333t+1) \\
 &+3442,50(0,5t^3-2,5t^2+3t) \\
 &+5481,77(-0,5t^3+2t^2-1,5t) \\
 &+5210,95(0,1667t^3-0,5t^2+0,3333t) \\
-P_3(t)&=-329,975t^3+824,805 t^2+1874,68t+1072,99
+P_3(t)&=\boxed{-329,975t^3+824,805 t^2+1874,68t+1072,99}
 \end{aligned}
 $$
 
@@ -166,7 +170,7 @@ Tanto Vandermonde como Lagrange resultan en el mismo polinomio. Evaluando en $t 
 
 $$
 P_3(2,5)=-329,975(2,5)^3+824,805(2,5)^2+1874,68(2,5)+1072.99\\
-P_3(2,5)=5758,861875\ m^3/s
+P_3(2,5)=\boxed{5758,861875\ m^3/s}
 $$
 
 Con ambos métodos dando el mismo polinomio (con posible error de redondeo), se obtiene un caudal de $5758,861875\ m^3/s$ en el instante $t = 2,5$.
@@ -174,7 +178,7 @@ Con ambos métodos dando el mismo polinomio (con posible error de redondeo), se 
 ### 2.3 Derivar P₃(t)
 Con la función integrada de ```numpy```, ```np.polyder()```, se derivó el polinomio del inciso 2, obteniendo así:
 
-$P_3'(t)=-989,9x^2+ 1650 x + 1875$
+$P_3'(t)=-989,9t^2+ 1650t + 1875$
 
 Con $P'(t)=0$ Se obtienen las raíces $t_0=2,44191979$ y $t_1=-0,77552082$. Tomamos $t_0$ como raíz, ya que es un valor que se encuentra dentro del intervalo de los nodos analizados, además, la otra raíz es un mínimo local en lugar de máximo, y se está buscando el peal del caudal. Resulta en:
 
@@ -232,7 +236,7 @@ La raíz de $P_2'(t)$ es $t=2,38276647$, reemplazando en el polinomio:
 
 $$\begin{aligned}
 P_2(2,382766)&=-1155(2,382766)^2+5504(2,382766)+906,9\\
-&=5650,9958\ m^3/s
+&=\boxed{5650,9958\ m^3/s}
 \end{aligned}$$
 
 En el instante $t = 2,382766$ días, aproximadamente el **24-06-2023 a las 09:11**, fue el caudal máximo, con $5650,9958\ m^3/s$ de agua.
@@ -278,9 +282,9 @@ Repitiendo el procedimiento con el resto de tiempos obtenemos:
 ![intensidad_lluvia.png](results/p3/intensidad_lluvia.png)
 
 **MAYOR INTENSIDAD**\
-Instante: t = 78 horas\
+Instante: $t = 78$ horas\
 Fecha: 25-06-2023 06:00\
-Intensidad maxima: 4.500000 mm/h
+Intensidad maxima: $4,5\ mm/h$
 
 ### 3.2 P′(78) con h = 1 y dato adicional
 De la misma forma, se deriva $P′(78)$, con $h = 1$ y $h = 3$
@@ -289,9 +293,9 @@ $$P'(78)_{h=1}\approx\frac{P(78+1)-P(78-1)}{2(1)}=\frac{P(79)-P(77)}{2}=\frac{14
 $$P'(78)_{h=3}\approx\frac{P(78+3)-P(78-3)}{2(3)}=\frac{P(81)-P(75)}{6}=\frac{149,7-122,7}{6}$$
 
 Finalmente obtenemos:\
-Derivada con $h = 3: 4.5\ mm/h$\
-Derivada con $h = 1: 3.6\ mm/h$\
-Diferencia: $0.9\ mm/h$
+Derivada con $h = 3$: $\boxed{4,5\ mm/h}$\
+Derivada con $h = 1$: $\boxed{3,6\ mm/h}$\
+Diferencia: $0,9\ mm/h$
 
 El paso $h=1$ utiliza datos más cercanos al instante evaluado y representa mejor la variacion local que $h=3$.
 
@@ -300,11 +304,11 @@ El paso $h=1$ utiliza datos más cercanos al instante evaluado y representa mejo
 
 Tomando encuentra que 1 mm de agua sobre 1 km² equivale a 1000 m³:
 
-$$volumen = intensidad \cdot area_{km^2} \cdot 1000$$
+$$V = intensidad \cdot área_{km^2} \cdot 1000$$
 
 Con la intensidad máxima obtenida en inciso 1 de $4.5\ mm/h$ y el área de Talca de $232.00\ km^2$:
 
-$$volumen = 4.5\ mm/h \cdot 232.00\ km^2 \cdot 1000$$
+$$V = 4.5\ mm/h \cdot 232.00\ km^2 \cdot 1000 = \boxed{1044000\ \mathrm{m^3/h}}$$
 
 Obtenemos que el volumen de agua que cayó por hora sobre toda la comuna de Talca es $1044000\ m^3/h$
 
@@ -317,9 +321,11 @@ $$Q'(t)\approx\frac{Q(t+h)-Q(t-h)}{2h}$$
 Se utiliza $h=1$ día y se evalúa en los tiempos $t=\{1,2,3,4,5,6,7\}$.
 
 Ejemplo con $t=1$:
+
 $$Q'(1)\approx\frac{Q(1+1)-Q(1-1)}{2(1)}=\frac{Q(2)-Q(0)}{2}$$
 
 Reemplazando con los valores en asociados de caudal:
+
 $$Q'(1)\approx\frac{5481,77-1072,99}{2}=2204.39$$
 
 Repitiendo el procedimiento con el resto de tiempos obtenemos:
@@ -340,6 +346,7 @@ Q'(t) cambia de signo entre 24-06-2023 y 25-06-2023, lo cual indica que el cauda
 Se utilizan los 13 nodos entre $t=0$ y $t=12$ días. El paso es $h=86400$ s y los resultados se dividen por $10^6$ para expresarlos en millones de metros cúbicos (Mm³).
 
 ### 4.1 Aproximación de V con regla del Trapecio
+
 $$V_i=\frac{h}{2}(Q_i+Q_{i+1})$$
 
 Primer tramo:
@@ -368,6 +375,7 @@ La suma de los 12 trapecios estima un volumen de 2652,2549 Mm³. El mayor aporte
 
 
 ### 4.2 Aproximacion de V con regla de Simpson
+
 $$V_i=\frac{h}{3}(Q_i+4Q_{i+1}+Q_{i+2})$$
 
 Primer bloque:
@@ -384,10 +392,11 @@ $$V_0=\frac{86400}{3\cdot10^6}[1072.99+4(3442.50)+5481.77]=585.3531\ \mathrm{Mm^
 | [10,12] | 259,1726 |
 | Total | 2666,1292 |
 
-La suma de los seis bloques estima un volumen de 2666,1292 Mm³, superior al obtenido mediante Trapecio.
+La suma de los seis bloques estima un volumen de $2666,1292 Mm^3$, superior al obtenido mediante Trapecio.
 
 
 ### 4.3 Aproximacion de V con regla de Simpson 3/8
+
 $$V_i=\frac{3h}{8}(Q_i+3Q_{i+1}+3Q_{i+2}+Q_{i+3})$$
 
 Primer bloque:
@@ -406,10 +415,12 @@ Los cuatro bloques entregan un volumen de 2666,2148 Mm³, que difiere del result
 
 
 ### 4.4 Aproximacion de V con Newton-Cotes cerrada n = 4
+
 $$V_i=\frac{2h}{45}(7Q_i+32Q_{i+1}+12Q_{i+2}+32Q_{i+3}+7Q_{i+4})$$
 
 Primer bloque:
-$$V_0=\frac{2(86400)}{45\cdot10^6}[7(1072.99)+32(3442.50)+12(5481.77)+32(5210.95)+7(3530.83)]=1439.6866\ \mathrm{Mm^3}$$
+
+$$V_0=\frac{2(86400)}{45\cdot10^6}[7(1072.99)+32(3442.50)+12(5481.77)+32(5210.95)+7(3530.83)]=1439.6866\ Mm^3$$
 
 | Intervalo (días) | Volumen (Mm³) |
 | -- | -- |
@@ -434,18 +445,89 @@ El exceso estimado equivale al 154,6704 % de la capacidad del embalse Colbún, e
 
 
 
+# hoka
+
+
+
+
+
+
+
+
+
+
+
 
 ## Pregunta 5 — Metros cúbicos llovidos sobre Talca y análisis crítico
 ### 5.1 Volumen de agua sobre Talca en 4 días
+Se utiliza la precipitación acumulada durante los cuatro días, calculada mediante la diferencia entre el valor final y el inicial:
 
+$$\Delta P=P(96)-P(0) = 155,8$$
+
+Considerando que la superficie de Talca es de $232\ \text{km}^2$, se convierte la precipitación de milímetros a metros y la superficie de kilómetros cuadrados a metros cuadrados:
+
+$$V=\Delta P\cdot  área \cdot 1000$$
+
+Así:
+
+$$V=155,8 \cdot232\cdot1000 = \boxed{36145600\ \mathrm{m^3}}$$
+
+Para expresar el resultado en piscinas olímpicas de $2500\ m^3$:
+$$
+N_{\text{piscinas}}=\frac{V}{2500}=\frac{36145600}{2500}=\boxed{14458,24}
+$$
+
+Resultado: el volumen total corresponde a $36145600\ m^3$, equivalente a $14458,24$ piscinas olímpicas.
 
 
 ### 5.2 Comparación de mm de lluvia el 23 y 24
-### 5.3
-### 5.4
+Para obtener la lluvia caída durante cada día, se calcula la diferencia entre las precipitaciones acumuladas al inicio y al final del período a analizar.
+
+Utilizando el valor estimado de $P(48)$ obtenido en la Pregunta 1:
+
+**23 de junio:**
+
+$P(48)_{\text{est}}-P(24)=82,91-54,6=\boxed{28,31\ \text{mm}}$
+
+**24 de junio:**
+
+$P(72)-P(48)_{\text{est}}=114,8-82,91=\boxed{31,89\ \text{mm}}$
+
+Luego, se repite el cálculo reemplazando el valor estimado por el valor real $P(48)=82,4\ \text{mm}$:
+
+**23 de junio:**
+
+$82,4-P(24)=82,4-54,6=\boxed{27,8\ \text{mm}}$
+
+**24 de junio:**
+
+$P(72)-82,4=114,8-82,4=\boxed{32,4\ \text{mm}}$
+
+### Cambios respecto a la estimación:
+| Día | Estimado (mm) | Real (mm) | Cambio (mm) |
+| --- | --- | --- | --- |
+| 23 de junio | 28,31 | 27,80 | -0,51 |
+|24 de junio | 31,89 | 32,40 | 0,51 |
 
 
+Se observa que el error de estimación en $P(48)$ afecta la posible estimación de ambos días adyacentes.
 
+### 5.3 Relación entre precipitación acumulada e integral de intensidad
+
+La intensidad de lluvia corresponde a la derivada de la precipitación acumulada respecto al tiempo:
+
+$$i(t)=P'(t)$$
+
+Por el teorema fundamental del cálculo, la integral de la intensidad entre las 0 y las 96 horas equivale al cambio de precipitación acumulada en ese intervalo. Se "integra" la expresión completa y se obtiene:
+
+$$\int_0^{96}i(t)\,dt=P(96)-P(0)$$
+
+Esto relaciona la Pregunta 3, donde se aproxima la derivada de la precipitación para obtener la intensidad de lluvia, con la Pregunta 4, donde se aplican métodos de integración numérica para estimar el volumen de agua.
+
+### 5.4 Análisis crítico de los métodos de integración
+Los resultados de P4 fueron aproximadamente $2652,2550 Mm^3$ para el método del trapecio, $2666,1292 Mm^3$ para Simpson 1/3 y $2666,2147 Mm^3$ para Simpson 3/8.
+
+Consideramos más confiables los resultados de Simpson, ya que poseen un error teórico de orden $O(h^4)$ frente al $O(h^2)$ del trapecio. El método Simpson 1/3 utiliza intervalos de integración más pequeños, mejorando su precisión. Que la Tabla 2 contenga promedios diarios y no mediciones instantáneas limita la precisión de todos los métodos. Lo mejor sería aplicar Simpson en intervalos lo más pequeños posibles y usar valores precisos para sacar conclusiones con confianza.
 
 
 
@@ -457,4 +539,9 @@ El exceso estimado equivale al 154,6704 % de la capacidad del embalse Colbún, e
 | 3 | Organización | ChatGPT — GPT-6.2 | "como dividirías de forma equitativa el proyecto para dos personas sin que nos pisemos" | Propuesta de división de archivos y ramas. | Revisar autorización docente para trabajo en pareja y estructura del repositorio. |
 | 4 | Organización | ChatGPT — GPT-6.2 | "listo iniciemos con la creación de todo el repositorio" | Estructura inicial y archivos de datos. | Se contrastaron los encabezados de los CSV finalmente utilizados. |
 | 5 | P1.1 | ChatGPT — GPT-6.2 | "listo, como iniciamos con newton" | Lectura de CSV y algoritmo de diferencias divididas. | Contraste de la tabla con el cálculo de referencia; revisar salida local. |
-|  | P4.1 | ChatGPT — GPT-6.2 | "como resolvemos la pregunta 4 | Lectura del CSV, fórmula y código del Trapecio. | Ejecutar el script y contrastar los 12 tramos y el total. |
+| 6 | P2.1 | ChatGPT — GPT-6 | "Mi parte ahora mismo es implementar un Sistema Vandermonde 4 × 4 bien planteado y resuelto y Lagrange verificado en t = 2,5" | Funciones integradas de np, algoritmo de Lagrange. | Realizando debug e investigando en internet. |
+| 7 | P2 | ChatGPT — GPT-6 | "quiero una estructura similar a la de mi compañera, pregunta 2" | Cambio de estructura del código para que asemeje a lo ya realizado, con lectura de datos y generación de archivos. | Ejecución y análisis del código |
+| 8 | P3 | ChatGPT — GPT-6 | "mi código con una estructura similar a esto" | Cambio de estructura del código para que asemeje a lo ya realizado. | Ejecución y análisis del código |
+| 9 | P4.1 | ChatGPT — GPT-6.2 | "como resolvemos la pregunta 4" | Lectura del CSV, fórmula y código del Trapecio. | Ejecutar el script y contrastar los 12 tramos y el total. |
+| 10 | P5 | ChatGPT — GPT-6 | "siguiendo estructura similar, realizemos la 5" | Código análisis de diferencias | Realizando los cálculos a mano |
+| 11 | P2 (informe) | ChatGPT — GPT-6 | "siguiendo una estructura como la de mi compañera, como puedo implementar la pregunta 2.1" | 
