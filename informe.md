@@ -544,4 +544,4 @@ Consideramos más confiables los resultados de Simpson, ya que poseen un error t
 | 8 | P3 | ChatGPT — GPT-6 | "mi código con una estructura similar a esto" | Cambio de estructura del código para que asemeje a lo ya realizado. | Ejecución y análisis del código |
 | 9 | P4.1 | ChatGPT — GPT-6.2 | "como resolvemos la pregunta 4" | Lectura del CSV, fórmula y código del Trapecio. | Ejecutar el script y contrastar los 12 tramos y el total. |
 | 10 | P5 | ChatGPT — GPT-6 | "siguiendo estructura similar, realizemos la 5" | Código análisis de diferencias | Realizando los cálculos a mano |
-| 11 | P2 (informe) | ChatGPT — GPT-6 | "siguiendo una estructura como la de mi compañera, como puedo implementar la pregunta 2.1" | 
+| 11 | P2 (informe) | ChatGPT — GPT-6 | "siguiendo una estructura como la de mi compañera, como puedo implementar la pregunta 2.1" | Implementación de formulas matemáticas en markdown. | Implementando, el resto se implementó a mano.
