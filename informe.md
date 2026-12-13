@@ -178,7 +178,7 @@ Con ambos métodos dando el mismo polinomio (con posible error de redondeo), se 
 ### 2.3 Derivar P₃(t)
 Con la función integrada de ```numpy```, ```np.polyder()```, se derivó el polinomio del inciso 2, obteniendo así:
 
-$P_3'(t)=-989,9t^2+ 1650t + 1875$
+$P_3'(t)=-989,9250t^2+ 1649,6100t + 1874,6800$
 
 Con $P'(t)=0$ Se obtienen las raíces $t_0=2,44191979$ y $t_1=-0,77552082$. Tomamos $t_0$ como raíz, ya que es un valor que se encuentra dentro del intervalo de los nodos analizados, además, la otra raíz es un mínimo local en lugar de máximo, y se está buscando el peal del caudal. Resulta en:
 
@@ -226,11 +226,11 @@ X=
 
 Resultando en:
 
-$P_2(t)=-1155t^2+5504t+906,9$
+$P_2(t)=-1155t^2+5504t+906,8600$
 
 Su derivada:
 
-$P_2'(t)=-2310t+5504$
+$P_2'(t)=-2310,0900t+5504,4050$
 
 La raíz de $P_2'(t)$ es $t=2,38276647$, reemplazando en el polinomio:
 
@@ -441,20 +441,6 @@ $V_{exceso}=2666.129184-278.017920=2388.1113\ \mathrm{Mm^3}$\
 $\text{Porcentaje}=\frac{2388.111264}{1544}\cdot100=154.6704\%.$
 
 El exceso estimado equivale al 154,6704 % de la capacidad del embalse Colbún, es decir, la supera en un 54,6704 %. Se trata de una comparación de volúmenes, no del agua efectivamente ingresada al embalse.
-
-
-
-
-# hoka
-
-
-
-
-
-
-
-
-
 
 
 
