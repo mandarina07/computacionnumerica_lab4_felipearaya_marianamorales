@@ -3,37 +3,51 @@
 ### Autores: Felipe Araya - Mariana Morales
 ### Computación Numérica - Sección 2
 
-Entre el 22 y el 26 de junio de 2023 la región del Maule se vió enfrentada a un sistema frontal tan intenso que resultó en varios daños materiales y registros de fallecidos como consecuencia de crecidas de ríos y acumnulación de agua en las calles.
+Entre el 22 y el 26 de junio de 2023 la región del Maule se vio enfrentada a un sistema frontal tan intenso que resultó en varios daños materiales y registros de fallecidos como consecuencia de crecidas de ríos y acumnulación de agua en las calles.
 
 El objetivo es analizar los datos haciendo uso de métodos numéricos de interpolación, derivación e integración (Interpolación de Newton, Vandermonde, Lagrange, Diferenciación numérica, Integración de Newton, etc.) con tal de responder las preguntas que se nos presentan.
 
 Se trabajará sobre datos obtenidos de fuentes oficiales:
 
-* El archivo [data\lluvia_talca.csv](data\lluvia_talca.csv) contiene 33 registros que muestran la cantidad de agua registrada cada 3 horas durante 4 días a partir del 22 de junio a las 00:00, con t siendo las horas transcurridas y P(t) la lluvia acumulada en mm. El sensor falló el 24-6 a las 00:00, por lo que no hay un registro para el instante t = 48.
+### Datos utilizados
 
-* El archivo [data\caudal_maule.csv](data\caudal_maule.csv) contiene 31 registros que muestran el caudal de lluvia medio del río Maule en cada día desde el 15 de junio al 15 de julio, con t siendo los días transcurridos (el temporal empezando el 22 de junio (t = 0)) y Q(t) siendo el caudal medio de cada día en m^3/s.
+- `lluvia_talca.csv`: datos de precipitación acumulada
+  obtenidos del reanálisis ERA5 mediante Open-Meteo.
+- `lluvia_talca_adicional.csv`: datos complementarios
+  utilizados para verificar la interpolación y calcular
+  la intensidad de la lluvia.
+- `caudal_maule.csv`: datos de caudal medio diario del
+  río Maule, obtenidos del modelo GloFAS mediante
+  Open-Meteo.
 
 
 ## Ejecución
 ### Requisitos
-* Python ver. 3.14.3
-* numpy 1.26.4
-* mpmath 1.4.1
 
-**Instalar haciendo uso del comando:**
+- Python 3.12
+- NumPy
+- Matplotlib
+
+### Instalación de dependencias
+
+Desde la raíz del repositorio, ejecutar:
 
 ```bash
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 ```
 
 ### Comandos de ejecución
 
 ```bash
-python src/p1_interpolacion.py
+python src/p1_newton.py
 python src/p2_vandermonde_lagrange.py
 python src/p3_derivacion.py
 python src/p4_integracion.py
+python src/p5_volumenes.py
 ```
+
+Los resultados, tablas y gráficos generados se almacenan
+en la carpeta `results/`, separados por pregunta.
 
 
 ## Estructura de carpetas del repositorio
